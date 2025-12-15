@@ -1,0 +1,117 @@
+### Variables
+@baseUrl = http://localhost:8088
+@conversationId = test-session-{{$randomInt 1000 9999}}
+
+### Health Check
+GET {{baseUrl}}/health
+
+###
+
+### Test 1: Simple Addition
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-add",
+  "input": "What is 15 + 27?"
+}
+
+###
+
+### Test 2: Multiplication
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-multiply",
+  "input": "Calculate 8 times 9"
+}
+
+###
+
+### Test 3: Division
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-divide",
+  "input": "What is 144 divided by 12?"
+}
+
+###
+
+### Test 4: Multiple Operations
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-complex",
+  "input": "First multiply 6 by 7, then add 10 to the result, and finally divide by 2"
+}
+
+###
+
+### Test 5: Complex Calculation (like the example in agent.yaml)
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-france",
+  "input": "What is the size of France in square miles, divided by 27?"
+}
+
+###
+
+### Test 6: Conversational Follow-up
+# First message in a conversation
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "conversation-1",
+  "input": "What is 100 times 5?"
+}
+
+###
+
+# Follow-up message in the same conversation
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "conversation-1",
+  "input": "Now divide that result by 25"
+}
+
+###
+
+### Test 7: Multiple Calculations in One Request
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-batch",
+  "input": "Calculate these three things: 45 + 55, 12 times 8, and 90 divided by 3"
+}
+
+###
+
+### Test 8: Edge Case - Division by Zero
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-error",
+  "input": "What is 10 divided by 0?"
+}
+
+###
+
+### Test 9: General Question (No Tool Call)
+POST {{baseUrl}}/responses
+Content-Type: application/json
+
+{
+  "conversation_id": "{{conversationId}}-general",
+  "input": "Hello! What can you help me with?"
+}
